@@ -5,9 +5,10 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class RefreshTokenExpiredException extends RuntimeException {
+public class ResourceNotFoundException extends RuntimeException {
 
-    public RefreshTokenExpiredException(String message){
+    public ResourceNotFoundException(String message) {
         super(message);
     }
 }
+

@@ -1,11 +1,13 @@
 package com.ms.auth.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDateTime;
+
 
 @Entity
 @Data
@@ -23,8 +25,7 @@ public class RefreshToken {
     @Column(nullable = false, unique = true)
     String token;
 
-    @Column(nullable = false)
-    LocalDateTime expirationTime;
+    LocalDateTime createdAt;
 
     @ManyToOne
     @JsonIgnore

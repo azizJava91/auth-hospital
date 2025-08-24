@@ -1,16 +1,13 @@
-package com.ms.auth.dto.response;
+package com.ms.auth.dto.request;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-
-import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class RefreshTokenResponse {
-     String tokenUUID;
-     LocalDateTime expirationTime;
+public class OtpRequest {
+    String otpCode;
 }

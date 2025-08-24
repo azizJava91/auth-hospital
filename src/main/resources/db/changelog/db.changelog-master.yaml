@@ -5,3 +5,5 @@ databaseChangeLog:
       file: db/changelog/migrations/create-refresh-tokens.yaml
   - include:
       file: db/changelog/migrations/create-foreign-key.yaml
+  - include:
+      file: db/changelog/migrations/create-otp-table.yaml

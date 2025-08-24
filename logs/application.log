@@ -1,307 +1,60 @@
-2025-03-12 04:19:10 - [INFO] - com.ms.auth.AuthApplication - Starting AuthApplication using Java 21.0.3 with PID 15828 (C:\Users\Aziz\IdeaProjects\auth\build\classes\java\main started by Aziz in C:\Users\Aziz\IdeaProjects\auth)
-2025-03-12 04:19:10 - [DEBUG] - com.ms.auth.AuthApplication - Running with Spring Boot v3.4.3, Spring v6.2.3
-2025-03-12 04:19:10 - [INFO] - com.ms.auth.AuthApplication - No active profile set, falling back to 1 default profile: "default"
-2025-03-12 04:19:12 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-03-12 04:19:12 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 98 ms. Found 2 JPA repository interfaces.
-2025-03-12 04:19:14 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9090 (http)
-2025-03-12 04:19:14 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
-2025-03-12 04:19:14 - [INFO] - o.a.catalina.core.StandardService - Starting service [Tomcat]
-2025-03-12 04:19:14 - [INFO] - o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.36]
-2025-03-12 04:19:14 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2025-03-12 04:19:14 - [INFO] - o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3401 ms
-2025-03-12 04:19:14 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-03-12 04:19:15 - [INFO] - com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1ee5632d
-2025-03-12 04:19:15 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-03-12 04:19:15 - [INFO] - liquibase.database - Set default schema name to public
-2025-03-12 04:19:16 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 04:19:16 - [INFO] - liquibase.ui - Database is up to date, no changesets to execute
-2025-03-12 04:19:16 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 04:19:16 - [INFO] - liquibase.util - UPDATE SUMMARY
-2025-03-12 04:19:16 - [INFO] - liquibase.util - Run:                          0
-2025-03-12 04:19:16 - [INFO] - liquibase.util - Previously run:               3
-2025-03-12 04:19:16 - [INFO] - liquibase.util - Filtered out:                 0
-2025-03-12 04:19:16 - [INFO] - liquibase.util - -------------------------------
-2025-03-12 04:19:16 - [INFO] - liquibase.util - Total change sets:            3
-2025-03-12 04:19:16 - [INFO] - liquibase.util - Update summary generated
-2025-03-12 04:19:16 - [INFO] - liquibase.command - Command execution complete
-2025-03-12 04:19:16 - [INFO] - o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-03-12 04:19:16 - [INFO] - org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.8.Final
-2025-03-12 04:19:16 - [INFO] - o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-03-12 04:19:17 - [INFO] - o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-03-12 04:19:17 - [WARN] - org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-03-12 04:19:17 - [INFO] - o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 17.4
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-03-12 04:19:19 - [INFO] - o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-03-12 04:19:19 - [INFO] - o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-03-12 04:19:19 - [INFO] - o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-03-12 04:19:20 - [DEBUG] - com.ms.auth.jwt.CustomFilter - Filter 'customFilter' configured for use
-2025-03-12 04:19:20 - [WARN] - o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-03-12 04:19:21 - [INFO] - o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2025-03-12 04:19:21 - [WARN] - o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-2025-03-12 04:19:21 - [WARN] - o.s.s.c.a.w.c.AuthorizeHttpRequestsConfigurer$AuthorizationManagerRequestMatcherRegistry - One of the patterns in [user/login, user/register, user/refresh, user/get] is missing a leading slash. This is discouraged; please include the leading slash in all your request matcher patterns. In future versions of Spring Security, leaving out the leading slash will result in an exception.
-2025-03-12 04:19:21 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"]
-2025-03-12 04:19:21 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 9090 (http) with context path '/'
-2025-03-12 04:19:21 - [INFO] - com.ms.auth.AuthApplication - Started AuthApplication in 12.468 seconds (process running for 13.183)
-2025-03-12 04:19:41 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-03-12 04:19:41 - [INFO] - o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2025-03-12 04:19:41 - [INFO] - o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2025-03-12 04:19:42 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 04:19:42 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 04:19:42 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 04:20:53 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 04:20:53 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 04:20:53 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 04:21:13 - [INFO] - com.ms.auth.AuthApplication - Starting AuthApplication using Java 21.0.3 with PID 19112 (C:\Users\Aziz\IdeaProjects\auth\build\classes\java\main started by Aziz in C:\Users\Aziz\IdeaProjects\auth)
-2025-03-12 04:21:13 - [DEBUG] - com.ms.auth.AuthApplication - Running with Spring Boot v3.4.3, Spring v6.2.3
-2025-03-12 04:21:13 - [INFO] - com.ms.auth.AuthApplication - No active profile set, falling back to 1 default profile: "default"
-2025-03-12 04:21:15 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-03-12 04:21:15 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 113 ms. Found 2 JPA repository interfaces.
-2025-03-12 04:21:16 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9090 (http)
-2025-03-12 04:21:16 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
-2025-03-12 04:21:16 - [INFO] - o.a.catalina.core.StandardService - Starting service [Tomcat]
-2025-03-12 04:21:16 - [INFO] - o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.36]
-2025-03-12 04:21:16 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2025-03-12 04:21:16 - [INFO] - o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2950 ms
-2025-03-12 04:21:17 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-03-12 04:21:17 - [INFO] - com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2416c658
-2025-03-12 04:21:17 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-03-12 04:21:17 - [INFO] - liquibase.database - Set default schema name to public
-2025-03-12 04:21:18 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 04:21:18 - [INFO] - liquibase.ui - Database is up to date, no changesets to execute
-2025-03-12 04:21:18 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 04:21:18 - [INFO] - liquibase.util - UPDATE SUMMARY
-2025-03-12 04:21:18 - [INFO] - liquibase.util - Run:                          0
-2025-03-12 04:21:18 - [INFO] - liquibase.util - Previously run:               3
-2025-03-12 04:21:18 - [INFO] - liquibase.util - Filtered out:                 0
-2025-03-12 04:21:18 - [INFO] - liquibase.util - -------------------------------
-2025-03-12 04:21:18 - [INFO] - liquibase.util - Total change sets:            3
-2025-03-12 04:21:18 - [INFO] - liquibase.util - Update summary generated
-2025-03-12 04:21:18 - [INFO] - liquibase.command - Command execution complete
-2025-03-12 04:21:19 - [INFO] - o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-03-12 04:21:19 - [INFO] - org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.8.Final
-2025-03-12 04:21:19 - [INFO] - o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-03-12 04:21:19 - [INFO] - o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-03-12 04:21:20 - [WARN] - org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-03-12 04:21:20 - [INFO] - o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 17.4
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-03-12 04:21:21 - [INFO] - o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-03-12 04:21:21 - [INFO] - o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-03-12 04:21:22 - [INFO] - o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-03-12 04:21:23 - [DEBUG] - com.ms.auth.jwt.CustomFilter - Filter 'customFilter' configured for use
-2025-03-12 04:21:23 - [WARN] - o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-03-12 04:21:23 - [INFO] - o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2025-03-12 04:21:23 - [WARN] - o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-2025-03-12 04:21:23 - [WARN] - o.s.s.c.a.w.c.AuthorizeHttpRequestsConfigurer$AuthorizationManagerRequestMatcherRegistry - One of the patterns in [user/login, user/register, user/refresh, user/get] is missing a leading slash. This is discouraged; please include the leading slash in all your request matcher patterns. In future versions of Spring Security, leaving out the leading slash will result in an exception.
-2025-03-12 04:21:24 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"]
-2025-03-12 04:21:24 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 9090 (http) with context path '/'
-2025-03-12 04:21:24 - [INFO] - com.ms.auth.AuthApplication - Started AuthApplication in 11.755 seconds (process running for 12.332)
-2025-03-12 04:21:56 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-03-12 04:21:56 - [INFO] - o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2025-03-12 04:21:56 - [INFO] - o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2025-03-12 04:21:57 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 04:21:57 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 04:21:57 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 04:22:15 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 04:22:15 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 04:22:15 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 04:23:01 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 04:23:01 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 04:23:01 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 12:22:39 - [INFO] - com.ms.auth.AuthApplication - Starting AuthApplication using Java 21.0.3 with PID 15152 (C:\Users\Aziz\IdeaProjects\auth\build\classes\java\main started by Aziz in C:\Users\Aziz\IdeaProjects\auth)
-2025-03-12 12:22:39 - [DEBUG] - com.ms.auth.AuthApplication - Running with Spring Boot v3.4.3, Spring v6.2.3
-2025-03-12 12:22:39 - [INFO] - com.ms.auth.AuthApplication - No active profile set, falling back to 1 default profile: "default"
-2025-03-12 12:22:41 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-03-12 12:22:41 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 101 ms. Found 2 JPA repository interfaces.
-2025-03-12 12:22:42 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9090 (http)
-2025-03-12 12:22:42 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
-2025-03-12 12:22:42 - [INFO] - o.a.catalina.core.StandardService - Starting service [Tomcat]
-2025-03-12 12:22:42 - [INFO] - o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.36]
-2025-03-12 12:22:42 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2025-03-12 12:22:42 - [INFO] - o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2901 ms
-2025-03-12 12:22:43 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-03-12 12:22:43 - [INFO] - com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@36224f93
-2025-03-12 12:22:43 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-03-12 12:22:44 - [INFO] - liquibase.database - Set default schema name to public
-2025-03-12 12:22:46 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 12:22:46 - [INFO] - liquibase.ui - Database is up to date, no changesets to execute
-2025-03-12 12:22:46 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 12:22:46 - [INFO] - liquibase.util - UPDATE SUMMARY
-2025-03-12 12:22:46 - [INFO] - liquibase.util - Run:                          0
-2025-03-12 12:22:46 - [INFO] - liquibase.util - Previously run:               3
-2025-03-12 12:22:46 - [INFO] - liquibase.util - Filtered out:                 0
-2025-03-12 12:22:46 - [INFO] - liquibase.util - -------------------------------
-2025-03-12 12:22:46 - [INFO] - liquibase.util - Total change sets:            3
-2025-03-12 12:22:46 - [INFO] - liquibase.util - Update summary generated
-2025-03-12 12:22:46 - [INFO] - liquibase.command - Command execution complete
-2025-03-12 12:22:46 - [INFO] - o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-03-12 12:22:47 - [INFO] - org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.8.Final
-2025-03-12 12:22:47 - [INFO] - o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-03-12 12:22:47 - [INFO] - o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-03-12 12:22:48 - [WARN] - org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-03-12 12:22:48 - [INFO] - o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 17.4
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-03-12 12:22:50 - [INFO] - o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-03-12 12:22:50 - [INFO] - o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-03-12 12:22:51 - [INFO] - o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-03-12 12:22:52 - [DEBUG] - com.ms.auth.jwt.CustomFilter - Filter 'customFilter' configured for use
-2025-03-12 12:22:52 - [WARN] - o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-03-12 12:22:52 - [INFO] - o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2025-03-12 12:22:52 - [WARN] - o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-2025-03-12 12:22:53 - [WARN] - o.s.s.c.a.w.c.AuthorizeHttpRequestsConfigurer$AuthorizationManagerRequestMatcherRegistry - One of the patterns in [user/login, user/register, user/refresh, user/get] is missing a leading slash. This is discouraged; please include the leading slash in all your request matcher patterns. In future versions of Spring Security, leaving out the leading slash will result in an exception.
-2025-03-12 12:22:53 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"]
-2025-03-12 12:22:53 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 9090 (http) with context path '/'
-2025-03-12 12:22:53 - [INFO] - com.ms.auth.AuthApplication - Started AuthApplication in 14.975 seconds (process running for 15.43)
-2025-03-12 12:25:14 - [INFO] - com.ms.auth.AuthApplication - Starting AuthApplication using Java 21.0.3 with PID 17088 (C:\Users\Aziz\IdeaProjects\auth\build\classes\java\main started by Aziz in C:\Users\Aziz\IdeaProjects\auth)
-2025-03-12 12:25:14 - [DEBUG] - com.ms.auth.AuthApplication - Running with Spring Boot v3.4.3, Spring v6.2.3
-2025-03-12 12:25:14 - [INFO] - com.ms.auth.AuthApplication - No active profile set, falling back to 1 default profile: "default"
-2025-03-12 12:25:15 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-03-12 12:25:16 - [INFO] - o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 112 ms. Found 2 JPA repository interfaces.
-2025-03-12 12:25:16 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 9090 (http)
-2025-03-12 12:25:16 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"]
-2025-03-12 12:25:16 - [INFO] - o.a.catalina.core.StandardService - Starting service [Tomcat]
-2025-03-12 12:25:16 - [INFO] - o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.36]
-2025-03-12 12:25:16 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2025-03-12 12:25:16 - [INFO] - o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2023 ms
-2025-03-12 12:25:17 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-03-12 12:25:17 - [INFO] - com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2bab618
-2025-03-12 12:25:17 - [INFO] - com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-03-12 12:25:17 - [INFO] - liquibase.database - Set default schema name to public
-2025-03-12 12:25:18 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 12:25:18 - [INFO] - liquibase.ui - Database is up to date, no changesets to execute
-2025-03-12 12:25:18 - [INFO] - liquibase.changelog - Reading from public.databasechangelog
-2025-03-12 12:25:18 - [INFO] - liquibase.util - UPDATE SUMMARY
-2025-03-12 12:25:18 - [INFO] - liquibase.util - Run:                          0
-2025-03-12 12:25:18 - [INFO] - liquibase.util - Previously run:               3
-2025-03-12 12:25:18 - [INFO] - liquibase.util - Filtered out:                 0
-2025-03-12 12:25:18 - [INFO] - liquibase.util - -------------------------------
-2025-03-12 12:25:18 - [INFO] - liquibase.util - Total change sets:            3
-2025-03-12 12:25:18 - [INFO] - liquibase.util - Update summary generated
-2025-03-12 12:25:18 - [INFO] - liquibase.command - Command execution complete
-2025-03-12 12:25:18 - [INFO] - o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-03-12 12:25:18 - [INFO] - org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.8.Final
-2025-03-12 12:25:18 - [INFO] - o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-03-12 12:25:19 - [INFO] - o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-03-12 12:25:19 - [WARN] - org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-03-12 12:25:19 - [INFO] - o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 17.4
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-03-12 12:25:20 - [INFO] - o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-03-12 12:25:20 - [INFO] - o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-03-12 12:25:20 - [INFO] - o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-03-12 12:25:21 - [DEBUG] - com.ms.auth.jwt.CustomFilter - Filter 'customFilter' configured for use
-2025-03-12 12:25:21 - [WARN] - o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-03-12 12:25:21 - [INFO] - o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2025-03-12 12:25:21 - [WARN] - o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-2025-03-12 12:25:21 - [WARN] - o.s.s.c.a.w.c.AuthorizeHttpRequestsConfigurer$AuthorizationManagerRequestMatcherRegistry - One of the patterns in [user/login, user/register, user/refresh, user/get] is missing a leading slash. This is discouraged; please include the leading slash in all your request matcher patterns. In future versions of Spring Security, leaving out the leading slash will result in an exception.
-2025-03-12 12:25:21 - [INFO] - o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"]
-2025-03-12 12:25:21 - [INFO] - o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 9090 (http) with context path '/'
-2025-03-12 12:25:21 - [INFO] - com.ms.auth.AuthApplication - Started AuthApplication in 7.835 seconds (process running for 8.218)
-2025-03-12 12:27:09 - [INFO] - o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-03-12 12:27:09 - [INFO] - o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2025-03-12 12:27:09 - [INFO] - o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2025-03-12 12:27:09 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvb, password=azizazizazizaziz)
-2025-03-12 12:27:09 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : User(id=4, username=azizazizazizaziznvb, password=$2a$12$Kxtix9E92VSYC35UhdXCF.h4MX3YdhgDzPRZstyFOIdFbDbpcudf2)
-2025-03-12 12:27:09 - [INFO] - c.m.a.service.impl.UserServiceImpl - user already exist error
-2025-03-12 12:27:29 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for register : UserRequest(username=azizazizazizaziznvbb, password=azizazizazizaziz)
-2025-03-12 12:27:29 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository : null
-2025-03-12 12:28:09 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for login : UserRequest(username=azizazizazizazizn, password=azizazizazizaziz)
-2025-03-12 12:28:09 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository  : User(id=3, username=azizazizazizazizn, password=$2a$12$wUZExsO5D4uxTXSdtME7Zu1MuI9CGjDf55IArbt6AEyPMiN2Ljjha)
-2025-03-12 12:28:36 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for login : UserRequest(username=azizazizazizazizn, password=azizazizazizaziz)
-2025-03-12 12:28:36 - [INFO] - c.m.a.service.impl.UserServiceImpl - user from repository  : User(id=3, username=azizazizazizazizn, password=$2a$12$wUZExsO5D4uxTXSdtME7Zu1MuI9CGjDf55IArbt6AEyPMiN2Ljjha)
-2025-03-12 12:29:17 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for refresh : RefreshRequest(tokenUUID=35e6ef12-30c6-475e-a50d-4927e17d0f12)
-2025-03-12 12:29:17 - [INFO] - c.m.a.service.impl.UserServiceImpl - refresh token from repository : null
-2025-03-12 12:30:40 - [INFO] - c.m.a.service.impl.UserServiceImpl - request from controller for refresh : RefreshRequest(tokenUUID=b304611c-01fd-4f49-b920-e1156d9c4a80)
-2025-03-12 12:30:40 - [INFO] - c.m.a.service.impl.UserServiceImpl - refresh token from repository : RefreshToken(id=15, token=b304611c-01fd-4f49-b920-e1156d9c4a80, expirationTime=2025-03-22T12:28:37.142491, user=User(id=3, username=azizazizazizazizn, password=$2a$12$wUZExsO5D4uxTXSdtME7Zu1MuI9CGjDf55IArbt6AEyPMiN2Ljjha))
-2025-03-12 12:30:40 - [INFO] - c.m.a.service.impl.UserServiceImpl -  user from repository :  User(id=3, username=azizazizazizazizn, password=$2a$12$wUZExsO5D4uxTXSdtME7Zu1MuI9CGjDf55IArbt6AEyPMiN2Ljjha)
-2025-03-12 12:33:08 - [ERROR] - o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception
-io.jsonwebtoken.ExpiredJwtException: JWT expired 151515 milliseconds ago at 2025-03-12T08:30:37.000Z. Current time: 2025-03-12T08:33:08.515Z. Allowed clock skew: 0 milliseconds.
-	at io.jsonwebtoken.impl.DefaultJwtParser.parse(DefaultJwtParser.java:691)
-	at io.jsonwebtoken.impl.DefaultJwtParser.parse(DefaultJwtParser.java:364)
-	at io.jsonwebtoken.impl.DefaultJwtParser.parse(DefaultJwtParser.java:94)
-	at io.jsonwebtoken.impl.io.AbstractParser.parse(AbstractParser.java:36)
-	at io.jsonwebtoken.impl.io.AbstractParser.parse(AbstractParser.java:29)
-	at io.jsonwebtoken.impl.DefaultJwtParser.parseSignedClaims(DefaultJwtParser.java:830)
-	at com.ms.auth.jwt.JWTService.extractClaim(JWTService.java:55)
-	at com.ms.auth.jwt.JWTService.isTokenExpired(JWTService.java:48)
-	at com.ms.auth.jwt.JWTService.isTokenValid(JWTService.java:43)
-	at com.ms.auth.jwt.CustomFilter.doFilterInternal(CustomFilter.java:30)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
-	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
-	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
-	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
-	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
-	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
-	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:243)
-	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
-	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
-	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:238)
-	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
-	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
-	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
+{"@timestamp":"2025-06-09T17:01:35.801123+04:00","@version":"1","message":"HV000001: Hibernate Validator 8.0.1.Final","logger_name":"org.hibernate.validator.internal.util.Version","thread_name":"background-preinit","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:36.0032744+04:00","@version":"1","message":"Starting AuthApplication using Java 21.0.3 with PID 8252 (C:\\Users\\Aziz\\IdeaProjects\\auth\\build\\classes\\java\\main started by Aziz in C:\\Users\\Aziz\\IdeaProjects\\auth)","logger_name":"com.ms.auth.AuthApplication","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:36.0052354+04:00","@version":"1","message":"Running with Spring Boot v3.4.3, Spring v6.2.3","logger_name":"com.ms.auth.AuthApplication","thread_name":"main","level":"DEBUG","level_value":10000}
+{"@timestamp":"2025-06-09T17:01:36.0082441+04:00","@version":"1","message":"No active profile set, falling back to 1 default profile: \"default\"","logger_name":"com.ms.auth.AuthApplication","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:38.5086191+04:00","@version":"1","message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","logger_name":"org.springframework.data.repository.config.RepositoryConfigurationDelegate","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:38.8656003+04:00","@version":"1","message":"Finished Spring Data repository scanning in 333 ms. Found 3 JPA repository interfaces.","logger_name":"org.springframework.data.repository.config.RepositoryConfigurationDelegate","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:39.5247503+04:00","@version":"1","message":"BeanFactory id=e3b442ba-1e2e-3459-be5b-4dfcc2182fc2","logger_name":"org.springframework.cloud.context.scope.GenericScope","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.160185+04:00","@version":"1","message":"Tomcat initialized with port 9090 (http)","logger_name":"org.springframework.boot.web.embedded.tomcat.TomcatWebServer","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.2087018+04:00","@version":"1","message":"Initializing ProtocolHandler [\"http-nio-9090\"]","logger_name":"org.apache.coyote.http11.Http11NioProtocol","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.2169433+04:00","@version":"1","message":"Starting service [Tomcat]","logger_name":"org.apache.catalina.core.StandardService","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.2179627+04:00","@version":"1","message":"Starting Servlet engine: [Apache Tomcat/10.1.36]","logger_name":"org.apache.catalina.core.StandardEngine","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.5056982+04:00","@version":"1","message":"Initializing Spring embedded WebApplicationContext","logger_name":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.5117673+04:00","@version":"1","message":"Root WebApplicationContext: initialization completed in 5348 ms","logger_name":"org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:41.6802903+04:00","@version":"1","message":"Filter 'customFilter' configured for use","logger_name":"com.ms.auth.jwt.CustomFilter","thread_name":"main","level":"DEBUG","level_value":10000}
+{"@timestamp":"2025-06-09T17:01:41.9532167+04:00","@version":"1","message":"HikariPool-1 - Starting...","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:42.5028393+04:00","@version":"1","message":"HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3ff8a3ad","logger_name":"com.zaxxer.hikari.pool.HikariPool","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:42.5053573+04:00","@version":"1","message":"HikariPool-1 - Start completed.","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:42.9393161+04:00","@version":"1","message":"Set default schema name to public","logger_name":"liquibase.database","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:43.905283+04:00","@version":"1","message":"Reading from public.databasechangelog","logger_name":"liquibase.changelog","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.0114796+04:00","@version":"1","message":"Database is up to date, no changesets to execute","logger_name":"liquibase.ui","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.0154899+04:00","@version":"1","message":"Reading from public.databasechangelog","logger_name":"liquibase.changelog","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.032232+04:00","@version":"1","message":"UPDATE SUMMARY","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.032232+04:00","@version":"1","message":"Run:                          0","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.032232+04:00","@version":"1","message":"Previously run:               4","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.032232+04:00","@version":"1","message":"Filtered out:                 0","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.033233+04:00","@version":"1","message":"-------------------------------","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.033233+04:00","@version":"1","message":"Total change sets:            4","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.0337572+04:00","@version":"1","message":"Update summary generated","logger_name":"liquibase.util","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.0357742+04:00","@version":"1","message":"Command execution complete","logger_name":"liquibase.command","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.2179929+04:00","@version":"1","message":"HHH000204: Processing PersistenceUnitInfo [name: default]","logger_name":"org.hibernate.jpa.internal.util.LogHelper","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.3634283+04:00","@version":"1","message":"HHH000412: Hibernate ORM core version 6.6.8.Final","logger_name":"org.hibernate.Version","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:44.4589836+04:00","@version":"1","message":"HHH000026: Second-level cache disabled","logger_name":"org.hibernate.cache.internal.RegionFactoryInitiator","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:45.2457048+04:00","@version":"1","message":"No LoadTimeWeaver setup: ignoring JPA class transformer","logger_name":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:45.3837073+04:00","@version":"1","message":"HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)","logger_name":"org.hibernate.orm.deprecation","thread_name":"main","level":"WARN","level_value":30000}
+{"@timestamp":"2025-06-09T17:01:45.4238077+04:00","@version":"1","message":"HHH10001005: Database info:\n\tDatabase JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']\n\tDatabase driver: undefined/unknown\n\tDatabase version: 17.4\n\tAutocommit mode: undefined/unknown\n\tIsolation level: undefined/unknown\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","logger_name":"org.hibernate.orm.connections.pooling","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:48.6849301+04:00","@version":"1","message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","logger_name":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:48.8692828+04:00","@version":"1","message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","logger_name":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:50.1785412+04:00","@version":"1","message":"Hibernate is in classpath; If applicable, HQL parser will be used.","logger_name":"org.springframework.data.jpa.repository.query.QueryEnhancerFactory","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:52.7148746+04:00","@version":"1","message":"spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning","logger_name":"org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration","thread_name":"main","level":"WARN","level_value":30000}
+{"@timestamp":"2025-06-09T17:01:53.4209557+04:00","@version":"1","message":"Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider","logger_name":"org.springframework.security.config.annotation.authentication.configuration.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:53.4215705+04:00","@version":"1","message":"Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR","logger_name":"org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer","thread_name":"main","level":"WARN","level_value":30000}
+{"@timestamp":"2025-06-09T17:01:56.2835499+04:00","@version":"1","message":"Starting ProtocolHandler [\"http-nio-9090\"]","logger_name":"org.apache.coyote.http11.Http11NioProtocol","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:56.3759821+04:00","@version":"1","message":"Tomcat started on port 9090 (http) with context path '/'","logger_name":"org.springframework.boot.web.embedded.tomcat.TomcatWebServer","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:01:56.4181203+04:00","@version":"1","message":"Started AuthApplication in 22.534 seconds (process running for 24.58)","logger_name":"com.ms.auth.AuthApplication","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:03:40.3137066+04:00","@version":"1","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'","logger_name":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]","thread_name":"http-nio-9090-exec-1","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:03:40.3232775+04:00","@version":"1","message":"Initializing Servlet 'dispatcherServlet'","logger_name":"org.springframework.web.servlet.DispatcherServlet","thread_name":"http-nio-9090-exec-1","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:03:40.3279344+04:00","@version":"1","message":"Completed initialization in 4 ms","logger_name":"org.springframework.web.servlet.DispatcherServlet","thread_name":"http-nio-9090-exec-1","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:03:40.5750369+04:00","@version":"1","message":"request from controller for login : UserRequest(phoneNumber=null, password=Az$04sanli, name=null, surname=null, birthDate=null)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-1","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:03:40.5778549+04:00","@version":"1","message":"missing field error","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-1","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:04:17.8132902+04:00","@version":"1","message":"request from controller for login : UserRequest(phoneNumber=null, password=Az$04sanli, name=null, surname=null, birthDate=null)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-4","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:04:17.8132902+04:00","@version":"1","message":"missing field error","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-4","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:04:44.9599738+04:00","@version":"1","message":"request from controller for login : UserRequest(phoneNumber=+994709957000, password=Az$04sanli, name=null, surname=null, birthDate=null)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-6","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:04:45.3981341+04:00","@version":"1","message":"user from repository  : null","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-6","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:04:45.3981341+04:00","@version":"1","message":"user not found error","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-6","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:05:18.9451421+04:00","@version":"1","message":"request from controller for register : UserRequest(phoneNumber=+994703705165, password=null, name=İsi, surname=Bashir, birthDate=2002-03-12)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-3","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:05:19.1101963+04:00","@version":"1","message":"new user User(id=21, phoneNumber=+994703705165, password=4ab29a89-82c6-4b5c-8662-8728390f2b62, name=İsi, surname=Bashir, birthDate=2002-03-12, createdAt=2025-06-09T17:05:18.958829500, status=OTP_PENDING)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-3","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:08:08.0118823+04:00","@version":"1","message":"response from MSM:  errno=100&errtext=OK&message_id=1416498686&charge=1&balance=28 ","logger_name":"com.ms.auth.service.impl.SMSServiceImpl","thread_name":"http-nio-9090-exec-7","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:11:58.3578649+04:00","@version":"1","message":"Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]","logger_name":"org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver","thread_name":"http-nio-9090-exec-1","level":"WARN","level_value":30000}
+{"@timestamp":"2025-06-09T17:12:17.0785068+04:00","@version":"1","message":"request from controller for login : UserRequest(phoneNumber=+994703705165, password=Az$04sanli, name=null, surname=null, birthDate=null)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-7","level":"INFO","level_value":20000}
+{"@timestamp":"2025-06-09T17:12:17.2095021+04:00","@version":"1","message":"user from repository  : User(id=21, phoneNumber=+994703705165, password=$2a$10$zpjN0ZQDksml005cgxtF0eP6x/UQKq9jd9vkn9jLn0okURy6piUQu, name=İsi, surname=Bashir, birthDate=2002-03-12, createdAt=2025-06-09T17:05:18.958830, status=ACTIVE)","logger_name":"com.ms.auth.service.impl.UserServiceImpl","thread_name":"http-nio-9090-exec-7","level":"INFO","level_value":20000}

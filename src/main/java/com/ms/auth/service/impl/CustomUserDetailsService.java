@@ -20,13 +20,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findByUsername(username);
+        User user = userRepository.findByPhoneNumber(username);
 
         if (user == null) {
 
             throw new UsernameNotFoundException("Istifadəçi mövcud deyil");
         }
 
-        return new CustoUserDetails(user.getUsername(),user.getPassword());
+        return new CustoUserDetails(user.getPhoneNumber(),user.getPassword());
     }
 }

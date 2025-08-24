@@ -1,4 +1,4 @@
-package com.ms.auth.dto.request;
+package com.ms.auth.dto.response;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class RefreshRequest {
-    String tokenUUID;
+public class RegisterResponse {
+    String registerToken;
+    String message;
 }

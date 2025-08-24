@@ -1,13 +1,17 @@
 package com.ms.auth.service.interfaces;
 
-import com.ms.auth.dto.request.RefreshRequest;
 import com.ms.auth.dto.request.UserRequest;
+import com.ms.auth.dto.response.RegisterResponse;
 import com.ms.auth.dto.response.UserResponse;
-import com.ms.auth.entity.User;
+
 
 public interface UserService {
-    UserResponse register(UserRequest request);
-    UserResponse verify(UserRequest request);
+    RegisterResponse register(UserRequest request);
+    UserResponse login(UserRequest request);
 
-    UserResponse refresh(RefreshRequest request);
+    UserResponse refresh( Long userId, String cutToken);
+
+    UserResponse setPassword(UserRequest userRequest, Long userId);
+
+    RegisterResponse updatePassword(UserRequest userRequest);
 }

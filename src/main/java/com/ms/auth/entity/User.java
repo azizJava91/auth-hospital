@@ -1,11 +1,12 @@
 package com.ms.auth.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class User {
     Long id;
 
     @Column(nullable = false, unique = true)
-    String username;
+    String phoneNumber;
 
     @Column(nullable = false)
     String password;
@@ -33,5 +34,9 @@ public class User {
     @Builder.Default
     @ToString.Exclude
     List<RefreshToken> refreshTokens = new ArrayList<>();
-
+    String name;
+    String surname;
+    LocalDate birthDate;
+    LocalDateTime createdAt;
+    String status;
 }
