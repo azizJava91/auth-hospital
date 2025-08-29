@@ -1,10 +1,13 @@
 package com.ms.auth.service.impl;
 
+import com.ms.auth.dto.request.InviteRequest;
 import com.ms.auth.dto.request.UserRequest;
+import com.ms.auth.dto.response.InviteResponse;
 import com.ms.auth.dto.response.RegisterResponse;
 import com.ms.auth.dto.response.UserResponse;
 import com.ms.auth.entity.RefreshToken;
 import com.ms.auth.entity.User;
+import com.ms.auth.enums.UserRoles;
 import com.ms.auth.enums.UserStatus;
 import com.ms.auth.exceptions.*;
 import com.ms.auth.jwt.JWTService;
@@ -12,6 +15,7 @@ import com.ms.auth.repository.RefreshTokenRepository;
 import com.ms.auth.repository.UserRepository;
 import com.ms.auth.service.interfaces.OtpService;
 import com.ms.auth.service.interfaces.RefreshTokenService;
+import com.ms.auth.service.interfaces.SMSService;
 import com.ms.auth.service.interfaces.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +24,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.converter.HttpMessageConversionException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
@@ -38,12 +41,14 @@ public class UserServiceImpl implements UserService {
     @Value("${register.token-expiration}")
     private Long REGISTER_TOKEN_EXPIRATION;
 
+
     private final BCryptPasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final JWTService jwtService;
     private final RefreshTokenService refreshTokenService;
     private final RefreshTokenRepository refreshTokenRepository;
     private final OtpService otpService;
+    private final SMSService smsService;
 
     @Transactional
     @Override
@@ -63,7 +68,7 @@ public class UserServiceImpl implements UserService {
         boolean userIsUnderage = checkAge(request.getBirthDate());
         if (userIsUnderage) {
             log.info("user is under age");
-            throw new UnderageException("İstifadəçi yaşı 14-dən kiçik ola bilməz");
+            throw new UnderageException("İstifadəçi yaşı 18-dən kiçik ola bilməz");
         }
 
         User existingUser = userRepository.findByPhoneNumber(request.getPhoneNumber());
@@ -72,12 +77,16 @@ public class UserServiceImpl implements UserService {
                 log.info("user already exists");
                 throw new UsernameAlreadyExistException(request.getPhoneNumber() + " nömrəsi ilə istifadəçi mövcuddur!!");
             }
+            String role = existingUser.getRole();
+
             existingUser.setName(request.getName());
             existingUser.setSurname(request.getSurname());
             existingUser.setBirthDate(request.getBirthDate());
             existingUser.setCreatedAt(LocalDateTime.now());
             existingUser.setStatus(UserStatus.OTP_PENDING.name());
-            existingUser.setPassword(UUID.randomUUID().toString());
+            existingUser.setRole(role == null || role.isBlank() ? UserRoles.USER.name() : role);
+            existingUser.setAbout(request.getAbout());
+            existingUser.setFin(request.getFin());
             userRepository.save(existingUser);
             log.info("updated existing user: {}", existingUser);
             String registerJwt = jwtService.generateRegisterToken(existingUser, REGISTER_TOKEN_EXPIRATION);
@@ -93,7 +102,10 @@ public class UserServiceImpl implements UserService {
                 .surname(request.getSurname())
                 .birthDate(request.getBirthDate())
                 .createdAt(LocalDateTime.now())
+                .role(UserRoles.USER.name())
                 .status(UserStatus.OTP_PENDING.name())
+                .about(request.getAbout())
+                .fin(request.getFin())
                 .build();
         userRepository.save(newUser);
         log.info("new user {}", newUser);
@@ -216,10 +228,69 @@ public class UserServiceImpl implements UserService {
                 .build();
     }
 
+    @Override
+    public InviteResponse inviteUser(Long inviterId, String inviterRole, InviteRequest request) {
+
+        User inviterUser = userRepository.findByIdAndStatus(inviterId, UserStatus.ACTIVE.name());
+        if (inviterUser == null) {
+            throw new UserNotFoundException("İstifadəçi mövcud deyil");
+        }
+
+        if (inviterRole.equals(UserRoles.BOSS.name())) {
+            if (!request.getRole().equals(UserRoles.SUPER_ADMIN.name())) {
+                throw new InvalidUserStatusException("Boss yalnız super admin dəvət edə bilər!");
+            }
+        } else if (inviterRole.equals(UserRoles.SUPER_ADMIN.name())) {
+            if (!(request.getRole().equals(UserRoles.ADMIN.name()) ||
+                    request.getRole().equals(UserRoles.DOCTOR.name()))) {
+                throw new InvalidUserStatusException("Super admin yalnız admin və ya doktor dəvət edə bilər!");
+            }
+        } else if (inviterRole.equals(UserRoles.ADMIN.name())) {
+            if (!request.getRole().equals(UserRoles.DOCTOR.name())) {
+                throw new InvalidUserStatusException("Admin yalnız doktor dəvət edə bilər!");
+            }
+        } else {
+            throw new InvalidUserStatusException("Bu əməliyyatı etmək üçün səlahiyyətiniz yoxdur!");
+        }
+
+
+        User existingUser = userRepository.findByPhoneNumber(request.getPhoneNumber());
+        if (existingUser != null) {
+            throw new UsernameAlreadyExistException("Bu nömrə ilə istifadəçi artıq mövcuddur!");
+        }
+
+
+        User invitedUser = User.builder()
+                .phoneNumber(request.getPhoneNumber())
+                .role(request.getRole())
+                .status(UserStatus.INVITED.name())
+                .password(UUID.randomUUID().toString())
+                .name("default")
+                .surname("default")
+                .birthDate(LocalDate.of(1900, 1, 1))
+                .about("default")
+                .createdAt(LocalDateTime.now())
+                .fin("default")
+                .build();
+        userRepository.save(invitedUser);
+
+        String smsMessage = "Siz " + inviterUser.getName() + " " + inviterUser.getSurname()+" terefinden " + invitedUser.getRole() + " olaraq devet edilmisiniz. Zehmet olmasa qeydiyyatinizi tamamlayin";
+
+//        smsService.sendInviteLinkSms(request.getPhoneNumber(), smsMessage);
+
+        return InviteResponse.builder()
+                .message("Success")
+                .invitedBy(inviterUser.getName() + " " + inviterUser.getSurname())
+                .inviterRole(inviterRole)
+                .invitedRole(invitedUser.getRole())
+                .invitedPhoneNumber(invitedUser.getPhoneNumber())
+                .build();
+    }
+
 
     public boolean checkAge(LocalDate birthDate) {
         LocalDate today = LocalDate.now();
         Period age = Period.between(birthDate, today);
-        return age.getYears() < 14;
+        return age.getYears() < 18;
     }
 }

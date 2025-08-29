@@ -21,7 +21,10 @@ public class UserRequest {
             message = "Şifrə ən az 8 simvoldan ibarət olmalı, tərkibində böyük hərf, kiçik hərf, rəqəm və simvol olmalıdır"
     )
     String password;
+    String email;
     String name;
     String surname;
     LocalDate birthDate;
+    String fin;
+    String about;
 }

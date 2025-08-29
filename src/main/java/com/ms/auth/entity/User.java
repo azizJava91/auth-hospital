@@ -39,4 +39,7 @@ public class User {
     LocalDate birthDate;
     LocalDateTime createdAt;
     String status;
+    String role;
+    String fin;
+    String about;
 }

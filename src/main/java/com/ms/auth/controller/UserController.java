@@ -1,6 +1,8 @@
 package com.ms.auth.controller;
 
+import com.ms.auth.dto.request.InviteRequest;
 import com.ms.auth.dto.request.UserRequest;
+import com.ms.auth.dto.response.InviteResponse;
 import com.ms.auth.dto.response.RegisterResponse;
 import com.ms.auth.dto.response.UserResponse;
 import com.ms.auth.exceptions.MissingFieldException;
@@ -50,7 +52,7 @@ public class UserController {
         }
         String cutToken = refreshToken.substring(7);
 
-        if (!jwtService.isTokenValid(cutToken)) {
+        if (jwtService.isTokenValid(cutToken)) {
             throw new RefreshTokenNotSetException("Refresh tokenin vaxtı keçib");
         }
         Long userId = jwtService.extractUserId(cutToken);
@@ -59,8 +61,25 @@ public class UserController {
     }
 
     @PutMapping("/updatePassword")
-    public RegisterResponse updatePassword(@RequestBody UserRequest userRequest){
+    public RegisterResponse updatePassword(@RequestBody UserRequest userRequest) {
         return userService.updatePassword(userRequest);
+    }
+
+    @PostMapping("/invite")
+    public InviteResponse inviteUser(@RequestHeader("Authorization") String accessToken,
+                                     @RequestBody InviteRequest request) {
+        if (accessToken == null || accessToken.isBlank()) {
+            throw new MissingFieldException("Access token göndərilmədi");
+        }
+
+        String cutToken = accessToken.substring(7);
+        if (jwtService.isTokenValid(cutToken)) {
+            throw new RuntimeException("Tokenin vaxtı keçib və ya yanlışdır");
+        }
+        String inviterRole = jwtService.extractUserRole(cutToken);
+        Long inviterId = jwtService.extractUserId(cutToken);
+
+        return userService.inviteUser(inviterId, inviterRole, request);
     }
 
 }

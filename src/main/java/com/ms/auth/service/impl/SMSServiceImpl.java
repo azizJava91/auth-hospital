@@ -65,7 +65,7 @@ public class SMSServiceImpl implements SMSService {
         }
 
 
-        String text = "Qeydiyyatini bu kodla " + otp.getCode() + " bitir, mehsulu Ozun Oxut, Ozun Al!";
+        String text = "Qeydiyyat kodunuz: " + otp.getCode();
 
         String msmResponse = msmFeign.sendSms(username, apikey, number, sendername, text);
         log.info("response from MSM:  {} ", msmResponse);
@@ -73,5 +73,11 @@ public class SMSServiceImpl implements SMSService {
         if (!msmResponse.startsWith("errno=100")) {
             throw new MsmTransactionException("Otp gondərilən zaman xəta baş verdi");
         }
+    }
+
+    @Override
+    public void sendInviteLinkSms(String phoneNumber, String inviteSms) {
+        String msmResponse = msmFeign.sendSms(username, apikey, phoneNumber, sendername, inviteSms);
+        System.err.println(msmResponse);
     }
 }

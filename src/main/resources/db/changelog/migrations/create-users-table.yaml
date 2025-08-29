@@ -50,3 +50,18 @@ databaseChangeLog:
                   type: VARCHAR(50)
                   constraints:
                     nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: about
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: fin
+                  type: VARCHAR(7)
+                  constraints:
+                    nullable: false

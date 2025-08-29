@@ -24,12 +24,13 @@ jwt:
 register:
   secret-key: "6598b1401213c9204763656f5e1d8d863bb117bf7d962a7d477e927298459701"
   token-expiration: 360 # seconds 6 minutes
+
 logging:
   config: classpath:logback-spring.xml
 
-market:
+hospital:
   issuer:
-    key: "algo"
+    key: "smart-hospital"
 otp:
   expiration-minutes: 3
 msm:

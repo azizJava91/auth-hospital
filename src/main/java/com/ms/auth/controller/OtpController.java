@@ -2,15 +2,9 @@ package com.ms.auth.controller;
 
 import com.ms.auth.dto.request.OtpRequest;
 import com.ms.auth.dto.response.OtpResponse;
-import com.ms.auth.exceptions.MissingFieldException;
-import com.ms.auth.jwt.AlgoPrincipal;
-import com.ms.auth.jwt.CustoUserDetails;
-import com.ms.auth.jwt.CustomFilter;
 import com.ms.auth.jwt.JWTService;
 import com.ms.auth.service.interfaces.OtpService;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

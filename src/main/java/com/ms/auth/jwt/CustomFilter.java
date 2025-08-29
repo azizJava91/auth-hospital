@@ -27,7 +27,7 @@ public class CustomFilter extends OncePerRequestFilter {
 
         String path = request.getRequestURI();
 
-        if (path.equals("/api/v1/users/register") || path.equals("/api/v1/users/login") || path.equals("/api/v1/users/updatePassword")) {
+        if (path.equals("/api/v1/users/register") || path.equals("/api/v1/users/login") || path.equals("/api/v1/users/updatePassword")||path.equals("/invite-ui/get")) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -50,7 +50,7 @@ public class CustomFilter extends OncePerRequestFilter {
                 userId = jwtService.extractUserIdFromRegisterToken(token);
 
             } else {
-                if (!jwtService.isTokenValid(token)) {
+                if (jwtService.isTokenValid(token)) {
                     writeErrorResponse(response, "Token düzgün deyil və ya vaxtı keçib");
                     return;
                 }
@@ -59,7 +59,7 @@ public class CustomFilter extends OncePerRequestFilter {
                 userId = jwtService.extractUserId(token);
             }
 
-            AlgoPrincipal customPrincipal = new AlgoPrincipal(userId, username);
+            HospitalPrincipal customPrincipal = new HospitalPrincipal(userId, username);
 
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(customPrincipal, null, new ArrayList<>());
